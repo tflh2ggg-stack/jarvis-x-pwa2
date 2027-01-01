@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d1c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Jarvis X">
+  <title>Jarvis X</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #f5f8ff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 22%, #183263 0%, transparent 40%),
+        #080d1c;
+    }
+
+    main {
+      width: min(100% - 28px, 520px);
+      margin: auto;
+      padding: 18px 0 110px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .brand span { color: #77dfff; }
+
+    .status {
+      color: #b9c5dc;
+      font-size: 12px;
+      border: 1px solid #ffffff18;
+      background: #ffffff08;
+      border-radius: 30px;
+      padding: 8px 12px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-left: 7px;
+      border-radius: 50%;
+      background: #6c7c98;
+    }
+
+    .dot.on {
+      background: #68dfff;
+      box-shadow: 0 0 12px #68dfff;
+    }
+
+    .hero { text-align: center; padding-top: 22px; }
+
+    .orb-space {
+      height: 280px;
+      display: grid;
+      place-items: center;
+      perspective: 700px;
+    }
+
+    .orb {
+      width: 190px;
+      height: 190px;
+      position: relative;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 33% 27%, #c5f5ff 0%, #60cfff 8%, #277aff 34%, #1642bd 68%, #101d58 100%);
+      box-shadow:
+        inset -20px -24px 42px #07102c,
+        inset 12px 10px 24px #b3f1ff80,
+        0 0 38px #257cff88,
+        0 0 100px #1676ff55;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .orb::before, .orb::after {
+      content: "";
+      position: absolute;
+      inset: -20px;
+      border: 1px solid #7bdcff88;
+      border-radius: 50%;
+      transform: rotateX(67deg) rotateZ(-18deg);
+    }
+
+    .orb::after {
+      inset: -34px;
+      border-color: #5d8cff55;
+      transform: rotateY(66deg) rotateZ(22deg);
+    }
+
+    .orb.listening {
+      animation: pulse .65s ease-in-out infinite alternate;
+      box-shadow: 0 0 65px #39c8ffbb, 0 0 130px #1676ff77;
+    }
+
+    @keyframes float {
+      50% { transform: translateY(-10px) rotateY(8deg); }
+    }
+
+    @keyframes pulse {
+      to { transform: scale(1.08); }
+    }
+
+    .eyebrow {
+      color: #7bdcff;
+      font-size: 11px;
+      letter-spacing: 3px;
+    }
+
+    h1 { margin: 8px 0 2px; font-size: 34px; }
+    .subtitle { margin: 0 0 20px; color: #9ba9c4; }
+
+    .panel {
+      border: 1px solid #b8d1ff20;
+      border-radius: 22px;
+      padding: 17px;
+      background: linear-gradient(145deg, #1b2946cc, #10182bcc);
+      box-shadow: 0 18px 50px #0003;
+      backdrop-filter: blur(18px);
+    }
+
+    .panel-title { margin: 0 0 14px; font-size: 15px; }
+    .welcome {
+      color: #c6d2e9;
+      line-height: 1.8;
+      font-size: 13px;
+      padding: 12px;
+      margin-bottom: 13px;
+      border-radius: 14px;
+      background: #ffffff08;
+    }
+
+    .composer {
+      display: flex;
+      gap: 8px;
+      padding: 7px;
+      border: 1px solid #ffffff17;
+      border-radius: 15px;
+      background: #080d1caa;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      color: white;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      padding: 8px;
+      font-size: 14px;
+    }
+
+    input::placeholder { color: #77839c; }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      color: #07111e;
+      background: linear-gradient(135deg, #a2efff, #5d9cff);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    button.mic {
+      color: #c7d4eb;
+      background: #ffffff12;
+    }
+
+    button.mic.active {
+      color: #07111e;
+      background: #7de1ff;
+    }
+
+    .note {
+      color: #7886a1;
+      font-size: 10px;
+      line-height: 1.7;
+      margin: 9px 2px 0;
+    }
+
+    .message {
+      padding: 10px 12px;
+      margin: 10px 0;
+      width: fit-content;
+      max-width: 90%;
+      overflow-wrap: anywhere;
+      border-radius: 15px 15px 5px 15px;
+      background: #287aff33;
+      border: 1px solid #64adff33;
+    }
+
+    nav {
+      position: fixed;
+      left: 50%;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(calc(100% - 28px), 500px);
+      display: flex;
+      justify-content: space-around;
+      padding: 13px 8px;
+      border: 1px solid #ffffff20;
+      border-radius: 20px;
+      background: #10192ddd;
+      backdrop-filter: blur(20px);
+      color: #9caac4;
+      font-size: 11px;
+    }
+
+    nav span { text-align: center; }
+    #toast { color: #83dfff; min-height: 18px; font-size: 11px; }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header>
+      <div class="brand">JARVIS <span>X</span></div>
+      <div class="status"><i class="dot" id="dot"></i><span id="state">جاهز</span></div>
+    </header>
+
+    <section class="hero">
+      <div class="orb-space"><div class="orb" id="orb"></div></div>
+      <div class="eyebrow">YOUR AI ASSISTANT</div>
+      <h1>Jarvis X</h1>
+      <p class="subtitle">وش أقدر أساعدك فيه؟</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">ابدأ محادثة</h2>
+      <div class="welcome">
+        أهلًا بك في Jarvis X ✨<br>
+        هذه واجهة أولية؛ ربط الذكاء الاصطناعي بيجي لاحقًا.
+      </div>
+
+      <div id="messages"></div>
+
+      <form class="composer" id="form">
+        <input id="text" placeholder="اكتب لـ Jarvis X..." autocomplete="off">
+        <button class="mic" id="mic" type="button" aria-label="تشغيل تفاعل الصوت">🎙</button>
+        <button type="submit" aria-label="إضافة الرسالة">➤</button>
+      </form>
+
+      <div id="toast"></div>
+      <p class="note">المايك هنا يحرك الكرة فقط؛ ما نسجل الصوت أو نرسله.</p>
+    </section>
+  </main>
+
+  <nav>
+    <span>✦<br>المساعد</span>
+    <span>▦<br>المهارات</span>
+    <span>◉<br>الذاكرة</span>
+    <span>⚙<br>الإعدادات</span>
+  </nav>
+
+  <script>
+    const mic = document.getElementById("mic");
+    const orb = document.getElementById("orb");
+    const dot = document.getElementById("dot");
+    const state = document.getElementById("state");
+    const toast = document.getElementById("toast");
+
+    let stream;
+    let audioContext;
+
+    mic.addEventListener("click", async () => {
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+        audioContext?.close();
+        stream = null;
+        mic.classList.remove("active");
+        orb.classList.remove("listening");
+        dot.classList.remove("on");
+        state.textContent = "جاهز";
+        return;
+      }
+
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioContext = new AudioContext();
+        const source = audioContext.createMediaStreamSource(stream);
+        const analyser = audioContext.createAnalyser();
+        source.connect(analyser);
+
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        function reactToSound() {
+          if (!stream) return;
+          analyser.getByteFrequencyData(data);
+          const level = data.reduce((a, b) => a + b, 0) / data.length;
+          orb.style.transform = `scale(${1 + Math.min(level / 700, 0.12)})`;
+          requestAnimationFrame(reactToSound);
+        }
+
+        mic.classList.add("active");
+        orb.classList.add("listening");
+        dot.classList.add("on");
+        state.textContent = "يتفاعل مع الصوت";
+        reactToSound();
+      } catch {
+        toast.textContent = "اسمح باستخدام المايك من إعدادات Safari وجرب مرة ثانية.";
+      }
+    });
+
+    document.getElementById("form").addEventListener("submit", event => {
+      event.preventDefault();
+      const input = document.getElementById("text");
+      const value = input.value.trim();
+      if (!value) return;
+
+      const message = document.createElement("div");
+      message.className = "message";
+      message.textContent = value;
+      document.getElementById("messages").appendChild(message);
+
+      input.value = "";
+      toast.textContent = "معاينة فقط — ما تم إرسال الرسالة لأي خدمة.";
+    });
+  </script>
+</body>
+</html>
